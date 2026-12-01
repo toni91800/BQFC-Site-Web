@@ -232,7 +232,10 @@ function buildEquipes(){
     ).join('');
     panel.innerHTML = `
       <div class="team-card">
-        <div class="photo">Photo de l'équipe ${cat.full} à venir</div>
+        <div class="team-media">
+          <div class="photo team-photo">Photo de l'équipe ${cat.full} à venir</div>
+          <div class="team-manager" data-team-manager="${cat.id}" hidden></div>
+        </div>
         <div class="info">
           <span class="badge">${cat.full}</span>
           <div class="team-meta">
@@ -439,6 +442,49 @@ function buildContacts(data){
   );
   CATEGORIES.forEach(cat=>{
     const contact = categoryContacts.get(cat.id) || {};
+    const manager = document.querySelector(`[data-team-manager="${cat.id}"]`);
+    if(manager){
+      manager.replaceChildren();
+      const heading = document.createElement('h3');
+      heading.textContent = 'Responsable(s) de l’équipe';
+      const details = document.createElement('div');
+      details.className = 'team-manager-details';
+      if(typeof contact.photo === 'string' && contact.photo.trim()){
+        const portrait = document.createElement('img');
+        portrait.className = 'team-manager-portrait';
+        portrait.src = contact.photo.trim();
+        portrait.alt = `Photo de ${contact.name || `responsable ${cat.full}`}`;
+        portrait.loading = 'lazy';
+        details.appendChild(portrait);
+      } else {
+        const portrait = document.createElement('div');
+        portrait.className = 'team-manager-portrait team-manager-portrait-empty';
+        portrait.textContent = 'Photo à ajouter';
+        details.appendChild(portrait);
+      }
+
+      const information = document.createElement('div');
+      information.className = 'team-manager-information';
+      const name = document.createElement('p');
+      name.className = 'team-manager-name';
+      name.textContent = contact.name || 'Nom à renseigner';
+      information.appendChild(name);
+      if(contact.phone){
+        const phone = document.createElement('a');
+        phone.className = 'team-manager-phone';
+        phone.href = `tel:${contact.phone.replace(/[^\d+]/g, '')}`;
+        phone.textContent = contact.phone;
+        information.appendChild(phone);
+      } else {
+        const missingPhone = document.createElement('p');
+        missingPhone.className = 'team-manager-phone team-manager-missing';
+        missingPhone.textContent = 'Numéro à renseigner';
+        information.appendChild(missingPhone);
+      }
+      details.appendChild(information);
+      manager.append(heading, details);
+      manager.hidden = false;
+    }
     equipesWrap.appendChild(contactCard(
       cat.full,
       contact.name,
@@ -460,7 +506,8 @@ async function loadContactData(){
     if(!data || !data.details || !Array.isArray(data.categoryContacts) || !Array.isArray(data.clubContacts) ||
       data.categoryContacts.some(contact =>
         !contact || typeof contact.id !== 'string' ||
-        typeof contact.name !== 'string' || typeof contact.phone !== 'string'
+        typeof contact.name !== 'string' || typeof contact.phone !== 'string' ||
+        (contact.photo !== undefined && typeof contact.photo !== 'string')
       ) ||
       data.clubContacts.some(contact =>
         !contact || typeof contact.role !== 'string' ||

@@ -477,7 +477,7 @@
 
     getContact(){
       return this.getContacts().find(item => item.id === this.state.categoryId) ||
-        {id: this.state.categoryId, name: '', phone: ''};
+        {id: this.state.categoryId, name: '', phone: '', photo: ''};
     },
 
     updateContact(changes){
@@ -508,11 +508,12 @@
             h('option', {key: item.id, value: item.id}, item.label)
           )),
         ]),
-        h('p', {key: 'help', className: 'results-cms-help'}, '2. Saisissez les coordonnées de la personne à contacter pour cette catégorie.'),
+        h('p', {key: 'help', className: 'results-cms-help'}, '2. Saisissez les coordonnées du ou des responsables. Pour le portrait, indiquez le chemin du fichier téléversé dans la médiathèque (par exemple /images/uploads/photo.jpg).'),
         h('fieldset', {key: 'contact', className: 'results-cms-match'}, [
           h('legend', {key: 'legend'}, category.label),
           renderTextField('Nom du ou des responsables', contact.name, value => this.updateContact({name: value}), 'name'),
           renderTextField('Téléphone (facultatif)', contact.phone, value => this.updateContact({phone: value}), 'phone', 'tel'),
+          renderTextField('Photo d’identité (chemin du fichier)', contact.photo || '', value => this.updateContact({photo: value}), 'photo'),
         ]),
       ]);
     },

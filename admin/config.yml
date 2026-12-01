@@ -118,7 +118,7 @@ collections:
           - label: "Responsables par catégorie"
             name: "categoryContacts"
             widget: "categoryContacts"
-            hint: "Choisissez une catégorie et renseignez le nom ainsi que le numéro qui apparaîtront dans les contacts."
+            hint: "Choisissez une catégorie et renseignez le nom, le numéro et le chemin du portrait du responsable. La photo d’équipe s’affiche au format 16:9."
           - label: "Direction et responsables du club"
             name: "clubContacts"
             widget: "clubContacts"
