@@ -226,6 +226,133 @@ function openPhotoLightbox(src, alt){
   dialog.showModal();
 }
 
+function createTeamPhoto(src, category, teamNumber){
+  const photo = document.createElement('div');
+  photo.className = 'team-photo-slot';
+  if(!src){
+    setTeamPhotoPlaceholder(photo, category, teamNumber);
+    return photo;
+  }
+
+  const zoomButton = document.createElement('button');
+  zoomButton.type = 'button';
+  zoomButton.className = 'team-photo-zoom';
+  zoomButton.setAttribute('aria-label', `Agrandir la photo de l'équipe ${category} ${teamNumber}`);
+  const image = document.createElement('img');
+  image.src = src;
+  image.alt = `Photo de l'équipe ${category} ${teamNumber}`;
+  image.loading = 'lazy';
+  image.addEventListener('error', ()=>{
+    setTeamPhotoPlaceholder(photo, category, teamNumber);
+  }, {once: true});
+  zoomButton.appendChild(image);
+  zoomButton.addEventListener('click', ()=>{
+    openPhotoLightbox(image.currentSrc || image.src, image.alt);
+  });
+  photo.appendChild(zoomButton);
+  return photo;
+}
+
+function setTeamPhotoPlaceholder(photo, category, teamNumber){
+  photo.classList.add('team-photo-slot-empty');
+  photo.setAttribute('role', 'img');
+  photo.setAttribute('aria-label', `Photo de l'équipe ${category} ${teamNumber} indisponible`);
+  photo.innerHTML = '<svg viewBox="0 0 24 16" aria-hidden="true"><rect x="1" y="1" width="22" height="14" rx="1.5"></rect><circle cx="7" cy="5.5" r="1.4"></circle><path d="m22 12-5-5-10 8"></path></svg>';
+}
+
+function createCoachCard(coach, teamNumber, categoryLabel){
+  const card = document.createElement('article');
+  card.className = 'team-coach-card';
+  const coachName = coach?.name || `Coach de l'équipe ${teamNumber}`;
+  if(coach?.photo){
+    const zoomButton = document.createElement('button');
+    zoomButton.type = 'button';
+    zoomButton.className = 'team-coach-photo-zoom';
+    zoomButton.setAttribute('aria-label', `Agrandir la photo de ${coachName}`);
+    const photo = document.createElement('img');
+    photo.className = 'team-coach-portrait';
+    photo.src = coach.photo;
+    photo.alt = `Photo de ${coachName}`;
+    photo.loading = 'lazy';
+    photo.addEventListener('error', ()=>{
+      const placeholder = createEmptyCoachPortrait(coachName);
+      zoomButton.replaceWith(placeholder);
+    }, {once: true});
+    zoomButton.appendChild(photo);
+    zoomButton.addEventListener('click', ()=>{
+      openPhotoLightbox(photo.currentSrc || photo.src, photo.alt);
+    });
+    card.appendChild(zoomButton);
+  } else {
+    card.appendChild(createEmptyCoachPortrait(coachName));
+  }
+  if(categoryLabel){
+    const caption = document.createElement('div');
+    caption.className = 'team-coach-caption';
+    if(coach?.name){
+      const firstName = document.createElement('p');
+      firstName.className = 'team-coach-first-name';
+      firstName.textContent = coach.name;
+      caption.appendChild(firstName);
+    }
+    const name = document.createElement('p');
+    name.className = 'team-coach-name team-coach-role';
+    name.textContent = `Coach ${categoryLabel}`;
+    caption.appendChild(name);
+    card.appendChild(caption);
+  } else if(coach?.name){
+    const name = document.createElement('p');
+    name.className = 'team-coach-name';
+    name.textContent = coach.name;
+    card.appendChild(name);
+    if(coach.phone){
+      const phone = document.createElement('a');
+      phone.className = 'team-coach-phone';
+      phone.href = `tel:${coach.phone.replace(/[^\d+]/g, '')}`;
+      phone.textContent = coach.phone;
+      card.appendChild(phone);
+    } else {
+      const missingPhone = document.createElement('span');
+      missingPhone.className = 'team-coach-phone team-coach-phone-missing';
+      missingPhone.textContent = 'Numéro à renseigner';
+      card.appendChild(missingPhone);
+    }
+  }
+  return card;
+}
+
+function createEmptyCoachPortrait(label){
+  const placeholder = document.createElement('div');
+  placeholder.className = 'team-coach-portrait team-coach-portrait-empty';
+  placeholder.setAttribute('role', 'img');
+  placeholder.setAttribute('aria-label', `Aucune photo pour ${label}`);
+  placeholder.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>';
+  return placeholder;
+}
+
+function appendTeamMeta(container, team, division){
+  const meta = document.createElement('div');
+  meta.className = 'team-meta';
+  const entries = [
+    ['Génération', team?.years || 'À renseigner'],
+    ['Entraînements', team?.schedule || 'À renseigner'],
+    ['Nombre d’équipes', Number.isInteger(team?.teamCount) ? String(team.teamCount) : 'À renseigner'],
+  ];
+  if(division) entries.push(['Championnat', division]);
+  entries.forEach(([label, value])=>{
+    const item = document.createElement('div');
+    const key = document.createElement('div');
+    key.className = 'k';
+    key.textContent = label;
+    const content = document.createElement('div');
+    content.className = 'v';
+    content.textContent = value;
+    item.append(key, content);
+    meta.appendChild(item);
+  });
+  container.appendChild(meta);
+}
+
 function buildEquipes(teamCategories){
   const subtabs = document.getElementById('equipes-subtabs');
   const panels  = document.getElementById('equipes-panels');
@@ -248,116 +375,79 @@ function buildEquipes(teamCategories){
     const championshipTeams = cat.id === 'seniors'
       ? RESULTAT_TEAMS.championnat.filter(team => team.id === 'seniors1' || team.id === 'seniors2')
       : RESULTAT_TEAMS.championnat.filter(team => team.id === cat.id);
-    const divisions = championshipTeams.map(team =>
-      `<span>${team.division}</span>`
-    ).join('');
     const team = teamsByCategory.get(cat.id);
-    panel.innerHTML = `
-      <div class="team-card">
-        <div class="team-media">
-          <div class="photo team-photo">Photo de l'équipe ${cat.full} à venir</div>
-        </div>
-        <div class="info">
-          <span class="badge">${cat.full}</span>
-          <div class="team-coaches" aria-label="Encadrement de la catégorie ${cat.full}"></div>
-          <div class="team-meta">
-            ${divisions ? `<div><div class="k">Championnat</div><div class="v team-divisions">${divisions}</div></div>` : ''}
-          </div>
-          ${resultCompetition ? `<a class="btn btn-primary" href="#" data-page="resultats" data-comp="${resultCompetition}" data-cat="${resultTeamId}">Voir les résultats</a>` : ''}
-        </div>
-      </div>`;
-    const photoArea = panel.querySelector('.team-photo');
-    if(team?.teamPhoto){
-      const zoomButton = document.createElement('button');
-      zoomButton.type = 'button';
-      zoomButton.className = 'team-photo-zoom';
-      zoomButton.setAttribute('aria-label', `Agrandir la photo de l'équipe ${cat.full}`);
-      const photo = document.createElement('img');
-      photo.src = team.teamPhoto;
-      photo.alt = `Photo de l'équipe ${cat.full}`;
-      photo.loading = 'lazy';
-      photo.addEventListener('error', ()=>{
-        photoArea.textContent = `Photo de l'équipe ${cat.full} à venir`;
-      }, {once: true});
-      zoomButton.appendChild(photo);
-      zoomButton.addEventListener('click', ()=>{
-        openPhotoLightbox(photo.currentSrc || photo.src, photo.alt);
-      });
-      photoArea.replaceChildren(zoomButton);
-    }
-
-    const coachesWrap = panel.querySelector('.team-coaches');
+    const teamPhotos = team?.teamPhotos.length ? team.teamPhotos : (team?.teamPhoto ? [team.teamPhoto] : []);
     const coaches = team ? team.coaches.filter(coach => coach.name.trim()) : [];
-    if(coaches.length){
-      coaches.forEach(coach=>{
-        const card = document.createElement('article');
-        card.className = 'team-coach-card';
-        if(coach.photo){
-          const zoomButton = document.createElement('button');
-          zoomButton.type = 'button';
-          zoomButton.className = 'team-coach-photo-zoom';
-          zoomButton.setAttribute('aria-label', `Agrandir la photo de ${coach.name}`);
-          const photo = document.createElement('img');
-          photo.className = 'team-coach-portrait';
-          photo.src = coach.photo;
-          photo.alt = `Photo de ${coach.name}`;
-          photo.loading = 'lazy';
-          photo.addEventListener('error', ()=>{
-            const placeholder = document.createElement('div');
-            placeholder.className = 'team-coach-portrait team-coach-portrait-empty';
-            placeholder.textContent = 'Photo à ajouter';
-            zoomButton.replaceWith(placeholder);
-          }, {once: true});
-          zoomButton.appendChild(photo);
-          zoomButton.addEventListener('click', ()=>{
-            openPhotoLightbox(photo.currentSrc || photo.src, photo.alt);
-          });
-          card.appendChild(zoomButton);
-        } else {
-          const photo = document.createElement('div');
-          photo.className = 'team-coach-portrait team-coach-portrait-empty';
-          photo.textContent = 'Photo à ajouter';
-          card.appendChild(photo);
-        }
-        const name = document.createElement('p');
-        name.className = 'team-coach-name';
-        name.textContent = coach.name;
-        card.appendChild(name);
-        if(coach.phone){
-          const phone = document.createElement('a');
-          phone.className = 'team-coach-phone';
-          phone.href = `tel:${coach.phone.replace(/[^\d+]/g, '')}`;
-          phone.textContent = coach.phone;
-          card.appendChild(phone);
-        } else {
-          const missingPhone = document.createElement('span');
-          missingPhone.className = 'team-coach-phone team-coach-phone-missing';
-          missingPhone.textContent = 'Numéro à renseigner';
-          card.appendChild(missingPhone);
-        }
-        coachesWrap.appendChild(card);
-      });
+    const teamCard = document.createElement('div');
+    teamCard.className = `team-card${['u6u7', 'u8', 'u9'].includes(cat.id) ? ' team-card-foundation' : ''}`;
+
+    if(['u6u7', 'u8', 'u9'].includes(cat.id)){
+      const photoCount = Math.max(team?.teamCount || 0, teamPhotos.length);
+      const teamPhotosSection = document.createElement('section');
+      teamPhotosSection.className = 'team-gallery-section';
+      const teamPhotosGallery = document.createElement('div');
+      teamPhotosGallery.className = 'team-gallery team-gallery-teams';
+      for(let index = 0; index < photoCount; index++){
+        teamPhotosGallery.appendChild(createTeamPhoto(teamPhotos[index], cat.full, index + 1));
+      }
+      teamPhotosSection.appendChild(teamPhotosGallery);
+
+      const coachesSection = document.createElement('section');
+      coachesSection.className = 'team-gallery-section';
+      const coachesTitle = document.createElement('h3');
+      coachesTitle.textContent = 'Portraits des coachs du pôle foot à 5';
+      const coachesGallery = document.createElement('div');
+      coachesGallery.className = 'team-gallery team-gallery-coaches';
+      coaches.forEach((coach, index)=>coachesGallery.appendChild(createCoachCard(coach, index + 1)));
+      coachesSection.append(coachesTitle, coachesGallery);
+
+      const info = document.createElement('div');
+      info.className = 'team-foundation-info';
+      appendTeamMeta(info, team);
+      teamCard.append(teamPhotosSection, coachesSection, info);
     } else {
-      coachesWrap.textContent = 'Photos et coordonnées à renseigner.';
-      coachesWrap.classList.add('team-coaches-empty');
+      const rowCount = Math.max(team?.teamCount || 0, 1);
+      const roster = document.createElement('div');
+      roster.className = 'team-roster';
+      for(let index = 0; index < rowCount; index++){
+        const row = document.createElement('div');
+        row.className = 'team-row';
+        const teamPhotoCard = document.createElement('article');
+        teamPhotoCard.className = 'team-photo-card';
+        teamPhotoCard.appendChild(createTeamPhoto(teamPhotos[index], cat.full, index + 1));
+        const teamLabel = document.createElement('p');
+        teamLabel.className = 'team-photo-card-label';
+        teamLabel.textContent = `Équipe ${cat.full}`;
+        teamPhotoCard.appendChild(teamLabel);
+        row.append(teamPhotoCard, createCoachCard(coaches[index], index + 1, cat.full));
+        roster.appendChild(row);
+      }
+      const info = document.createElement('div');
+      info.className = 'team-info';
+      appendTeamMeta(info, team, championshipTeams.map(championship => championship.division).join(', '));
+      teamCard.append(roster, info);
     }
 
-    const teamMeta = panel.querySelector('.team-meta');
-    [
-      ['Génération', team?.years || 'À renseigner'],
-      ['Entraînements', team?.schedule || 'À renseigner'],
-      ['Nombre d’équipes', Number.isInteger(team?.teamCount) ? String(team.teamCount) : 'À renseigner'],
-    ].forEach(([label, value])=>{
-      const item = document.createElement('div');
-      const key = document.createElement('div');
-      key.className = 'k';
-      key.textContent = label;
-      const content = document.createElement('div');
-      content.className = 'v';
-      content.textContent = value;
-      item.append(key, content);
-      teamMeta.appendChild(item);
-    });
+    panel.appendChild(teamCard);
+    const teamActions = document.createElement('div');
+    teamActions.className = 'team-actions';
+    if(resultCompetition){
+      const resultsLink = document.createElement('a');
+      resultsLink.className = 'btn btn-primary team-results-link';
+      resultsLink.href = '#';
+      resultsLink.dataset.page = 'resultats';
+      resultsLink.dataset.comp = resultCompetition;
+      resultsLink.dataset.cat = resultTeamId;
+      resultsLink.textContent = 'Voir les résultats';
+      teamActions.appendChild(resultsLink);
+    }
+    const contactLink = document.createElement('a');
+    contactLink.className = 'btn btn-primary team-contact-link';
+    contactLink.href = '#';
+    contactLink.dataset.page = 'contact';
+    contactLink.textContent = 'Contacter le(s) coach(s)';
+    teamActions.appendChild(contactLink);
+    panel.appendChild(teamActions);
     panels.appendChild(panel);
   });
 
@@ -640,6 +730,8 @@ function validateTeamDetails(data){
     if(!category || typeof category.id !== 'string' || !allowedIds.has(category.id) ||
       categoryIds.has(category.id) ||
       (category.teamPhoto !== undefined && category.teamPhoto !== null && typeof category.teamPhoto !== 'string') ||
+      (category.teamPhotos !== undefined && (!Array.isArray(category.teamPhotos) ||
+        category.teamPhotos.some(photo => typeof photo !== 'string'))) ||
       typeof category.years !== 'string' || typeof category.schedule !== 'string' ||
       !Number.isInteger(category.teamCount) || category.teamCount < 0 ||
       !Array.isArray(category.coaches) ||
@@ -658,6 +750,9 @@ function validateTeamDetails(data){
   return data.categories.map(category=>({
     ...category,
     teamPhoto: typeof category.teamPhoto === 'string' ? category.teamPhoto : '',
+    teamPhotos: Array.isArray(category.teamPhotos)
+      ? category.teamPhotos
+      : (typeof category.teamPhoto === 'string' && category.teamPhoto ? [category.teamPhoto] : []),
     coaches: category.coaches.map(coach=>({
       ...coach,
       photo: typeof coach.photo === 'string' ? coach.photo : '',
