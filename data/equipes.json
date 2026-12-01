@@ -42,7 +42,8 @@
           "photo": "",
           "phone": ""
         }
-      ]
+      ],
+      "teamPhoto": ""
     },
     {
       "id": "u8",
@@ -233,7 +234,9 @@
     },
     {
       "id": "u15F",
-      "teamPhotos": ["/images/uploads/equipe_u15f.jpeg"],
+      "teamPhotos": [
+        "/images/uploads/equipe_u15f.jpeg"
+      ],
       "years": "2012 à 2014",
       "teamCount": 1,
       "schedule": "Lundi 19h-20h30 et Mercredi 19h-20h30",
@@ -289,7 +292,9 @@
     },
     {
       "id": "seniors",
-      "teamPhotos": ["/images/uploads/equipe_senior1.jpeg"],
+      "teamPhotos": [
+        "/images/uploads/equipe_senior1.jpeg"
+      ],
       "years": "Avant 2009",
       "teamCount": 2,
       "schedule": "Mardi 20h45-22h15 et Vendredi 20h45-22h15",
