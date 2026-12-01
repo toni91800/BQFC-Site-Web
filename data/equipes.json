@@ -7,13 +7,41 @@
       "teamCount": 4,
       "schedule": "Mercredi 14h15-15h45",
       "coaches": [
-        {"name": "Loula", "photo": "", "phone": ""},
-        {"name": "Mohamed-Amin", "photo": "", "phone": ""},
-        {"name": "Jason", "photo": "", "phone": ""},
-        {"name": "Nina", "photo": "", "phone": ""},
-        {"name": "Nell", "photo": "", "phone": ""},
-        {"name": "Michael", "photo": "", "phone": ""},
-        {"name": "Yassine", "photo": "", "phone": ""}
+        {
+          "name": "Loula",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Mohamed-Amin",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Jason",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Nina",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Nell",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Michael",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Yassine",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -23,13 +51,41 @@
       "teamCount": 2,
       "schedule": "Lundi 17h30-19h et Mercredi 14h15-15h45",
       "coaches": [
-        {"name": "Loula", "photo": "", "phone": ""},
-        {"name": "Mohamed-Amin", "photo": "", "phone": ""},
-        {"name": "Jason", "photo": "", "phone": ""},
-        {"name": "Nina", "photo": "", "phone": ""},
-        {"name": "Nell", "photo": "", "phone": ""},
-        {"name": "Michael", "photo": "", "phone": ""},
-        {"name": "Yassine", "photo": "", "phone": ""}
+        {
+          "name": "Loula",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Mohamed-Amin",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Jason",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Nina",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Nell",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Michael",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Yassine",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -39,13 +95,41 @@
       "teamCount": 2,
       "schedule": "Lundi 17h30-19h, Mercredi 16h-17h30 et Jeudi 17h30-19h",
       "coaches": [
-        {"name": "Loula", "photo": "", "phone": ""},
-        {"name": "Mohamed-Amin", "photo": "", "phone": ""},
-        {"name": "Jason", "photo": "", "phone": ""},
-        {"name": "Nina", "photo": "", "phone": ""},
-        {"name": "Nell", "photo": "", "phone": ""},
-        {"name": "Michael", "photo": "", "phone": ""},
-        {"name": "Yassine", "photo": "", "phone": ""}
+        {
+          "name": "Loula",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Mohamed-Amin",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Jason",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Nina",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Nell",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Michael",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Yassine",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -55,8 +139,16 @@
       "teamCount": 2,
       "schedule": "Lundi 17h30-19h, Mercredi 16h-17h30 et Jeudi 17h30-19h",
       "coaches": [
-        {"name": "Ismaël", "photo": "", "phone": ""},
-        {"name": "Ethan", "photo": "", "phone": ""}
+        {
+          "name": "Ismaël",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Ethan",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -66,7 +158,11 @@
       "teamCount": 2,
       "schedule": "Lundi 17h30-19h, Mercredi 16h-17h30 et Jeudi 17h30-19h",
       "coaches": [
-        {"name": "Ali", "photo": "", "phone": ""}
+        {
+          "name": "Ali",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -76,8 +172,16 @@
       "teamCount": 2,
       "schedule": "Mardi 18h-19h15, Mercredi 17h30-19h et Vendredi 18h-19h15",
       "coaches": [
-        {"name": "Willy", "photo": "", "phone": ""},
-        {"name": "Lahcen", "photo": "", "phone": ""}
+        {
+          "name": "Willy",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Lahcen",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -87,7 +191,11 @@
       "teamCount": 1,
       "schedule": "Mercredi 17h30-19h et Jeudi 17h30-19h",
       "coaches": [
-        {"name": "Nina", "photo": "", "phone": ""}
+        {
+          "name": "Nina",
+          "photo": "/images/uploads/whatsapp-image-2026-12-01-at-18.19.27-3-.jpeg",
+          "phone": ""
+        }
       ]
     },
     {
@@ -97,8 +205,16 @@
       "teamCount": 2,
       "schedule": "Mardi 18h-19h15, Mercredi 17h30-19h et Vendredi 18h-19h15",
       "coaches": [
-        {"name": "Jason", "photo": "", "phone": ""},
-        {"name": "Rayan", "photo": "", "phone": ""}
+        {
+          "name": "Jason",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Rayan",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -108,17 +224,25 @@
       "teamCount": 1,
       "schedule": "Lundi 19h-20h30 et Jeudi 19h-20h30",
       "coaches": [
-        {"name": "Ismaël", "photo": "", "phone": ""}
+        {
+          "name": "Ismaël",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
       "id": "u15F",
-      "teamPhoto": "",
+      "teamPhoto": "/images/uploads/whatsapp-image-2026-12-01-at-18.19.26.jpeg",
       "years": "2012 à 2014",
       "teamCount": 1,
       "schedule": "Lundi 19h-20h30 et Mercredi 19h-20h30",
       "coaches": [
-        {"name": "Tristan", "photo": "", "phone": ""}
+        {
+          "name": "Tristan",
+          "photo": "/images/uploads/capture-d’écran-2026-12-01-225518.png",
+          "phone": ""
+        }
       ]
     },
     {
@@ -128,7 +252,11 @@
       "teamCount": 1,
       "schedule": "Mercredi 19h-20h30 et Vendredi 19h-20h30",
       "coaches": [
-        {"name": "Tyron", "photo": "", "phone": ""}
+        {
+          "name": "Tyron",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -138,7 +266,11 @@
       "teamCount": 1,
       "schedule": "Mardi 19h-20h30 et Vendredi 19h-20h30",
       "coaches": [
-        {"name": "Esaie", "photo": "", "phone": ""}
+        {
+          "name": "Esaie",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -148,7 +280,11 @@
       "teamCount": 1,
       "schedule": "Lundi 20h30-22h et Mercredi 20h30-22h",
       "coaches": [
-        {"name": "Bosco", "photo": "", "phone": ""}
+        {
+          "name": "Bosco",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -158,8 +294,16 @@
       "teamCount": 2,
       "schedule": "Mardi 20h45-22h15 et Vendredi 20h45-22h15",
       "coaches": [
-        {"name": "Aymard", "photo": "", "phone": ""},
-        {"name": "Harouna", "photo": "", "phone": ""}
+        {
+          "name": "Aymard",
+          "photo": "",
+          "phone": ""
+        },
+        {
+          "name": "Harouna",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -169,7 +313,11 @@
       "teamCount": 1,
       "schedule": "Jeudi 20h30-22h",
       "coaches": [
-        {"name": "Bacary", "photo": "", "phone": ""}
+        {
+          "name": "Bacary",
+          "photo": "",
+          "phone": ""
+        }
       ]
     },
     {
@@ -179,7 +327,11 @@
       "teamCount": 1,
       "schedule": "Mercredi 20h30-22h",
       "coaches": [
-        {"name": "Pascal", "photo": "", "phone": ""}
+        {
+          "name": "Pascal",
+          "photo": "",
+          "phone": ""
+        }
       ]
     }
   ]
