@@ -24,7 +24,7 @@
         },
         {
           "name": "Nina",
-          "photo": "/images/uploads/whatsapp-image-2026-12-01-at-18.19.27-3-.jpeg",
+          "photo": "/images/uploads/coach_pole_foot_5.jpeg",
           "phone": ""
         },
         {
@@ -68,7 +68,7 @@
         },
         {
           "name": "Nina",
-          "photo": "/images/uploads/whatsapp-image-2026-12-01-at-18.19.27-3-.jpeg",
+          "photo": "/images/uploads/coach_pole_foot_5.jpeg",
           "phone": ""
         },
         {
@@ -112,7 +112,7 @@
         },
         {
           "name": "Nina",
-          "photo": "/images/uploads/whatsapp-image-2026-12-01-at-18.19.27-3-.jpeg",
+          "photo": "/images/uploads/coach_pole_foot_5.jpeg",
           "phone": ""
         },
         {
@@ -141,7 +141,7 @@
       "coaches": [
         {
           "name": "Ismaël",
-          "photo": "/images/uploads/whatsapp-image-2026-12-01-at-18.19.27-2-.jpeg",
+          "photo": "/images/uploads/coach_u10.jpeg",
           "phone": ""
         },
         {
@@ -160,7 +160,7 @@
       "coaches": [
         {
           "name": "Ali",
-          "photo": "/images/uploads/whatsapp-image-2026-12-01-at-18.19.27-1-.jpeg",
+          "photo": "/images/uploads/coach_u11.jpeg",
           "phone": ""
         }
       ]
@@ -226,21 +226,21 @@
       "coaches": [
         {
           "name": "Ismaël",
-          "photo": "/images/uploads/whatsapp-image-2026-12-01-at-18.19.27-2-.jpeg",
+          "photo": "/images/uploads/coach_u14.jpeg",
           "phone": ""
         }
       ]
     },
     {
       "id": "u15F",
-      "teamPhoto": "/images/uploads/whatsapp-image-2026-12-01-at-18.19.26.jpeg",
+      "teamPhoto": "/images/uploads/equipe_u15f.jpeg",
       "years": "2012 à 2014",
       "teamCount": 1,
       "schedule": "Lundi 19h-20h30 et Mercredi 19h-20h30",
       "coaches": [
         {
           "name": "Tristan",
-          "photo": "/images/uploads/capture-d’écran-2026-12-01-225518.png",
+          "photo": "/images/uploads/coach_u15f.png",
           "phone": ""
         }
       ]
@@ -289,7 +289,7 @@
     },
     {
       "id": "seniors",
-      "teamPhoto": "",
+      "teamPhoto": "/images/uploads/equipe_senior1.jpeg",
       "years": "Avant 2009",
       "teamCount": 2,
       "schedule": "Mardi 20h45-22h15 et Vendredi 20h45-22h15",
