@@ -731,7 +731,11 @@ function validateTeamDetails(data){
       categoryIds.has(category.id) ||
       (category.teamPhoto !== undefined && category.teamPhoto !== null && typeof category.teamPhoto !== 'string') ||
       (category.teamPhotos !== undefined && (!Array.isArray(category.teamPhotos) ||
-        category.teamPhotos.some(photo => typeof photo !== 'string'))) ||
+        category.teamPhotos.some(photo =>
+          typeof photo !== 'string' &&
+          (!photo || typeof photo !== 'object' || Array.isArray(photo) ||
+            (photo.photo !== undefined && photo.photo !== null && typeof photo.photo !== 'string'))
+        ))) ||
       typeof category.years !== 'string' || typeof category.schedule !== 'string' ||
       !Number.isInteger(category.teamCount) || category.teamCount < 0 ||
       !Array.isArray(category.coaches) ||
@@ -751,7 +755,9 @@ function validateTeamDetails(data){
     ...category,
     teamPhoto: typeof category.teamPhoto === 'string' ? category.teamPhoto : '',
     teamPhotos: Array.isArray(category.teamPhotos)
-      ? category.teamPhotos
+      ? category.teamPhotos.map(photo =>
+        typeof photo === 'string' ? photo : (typeof photo.photo === 'string' ? photo.photo : '')
+      )
       : (typeof category.teamPhoto === 'string' && category.teamPhoto ? [category.teamPhoto] : []),
     coaches: category.coaches.map(coach=>({
       ...coach,

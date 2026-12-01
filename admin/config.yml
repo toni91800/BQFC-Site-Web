@@ -127,10 +127,13 @@ collections:
                   - { label: "Séniors", value: "seniors" }
                   - { label: "Vétérans +35", value: "veterans35" }
                   - { label: "Vétérans +55", value: "veterans55" }
-              - label: "Photo de l'équipe (format 16:9)"
-                name: "teamPhoto"
-                widget: "image"
-                required: false
+              - label: "Photos des équipes (format 16:9)"
+                name: "teamPhotos"
+                widget: "list"
+                label_singular: "photo d'équipe"
+                fields:
+                  - { label: "Photo de l'équipe", name: "photo", widget: "image", required: false }
+                hint: "Ajoutez une photo par équipe, dans le même ordre que le nombre d'équipes indiqué."
               - { label: "Génération / années de naissance", name: "years", widget: "string" }
               - { label: "Nombre d'équipes", name: "teamCount", widget: "number", value_type: "int", min: 0 }
               - { label: "Jours et horaires d'entraînement", name: "schedule", widget: "text" }

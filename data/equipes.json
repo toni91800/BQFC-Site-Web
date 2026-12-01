@@ -42,8 +42,7 @@
           "photo": "",
           "phone": ""
         }
-      ],
-      "teamPhoto": ""
+      ]
     },
     {
       "id": "u8",
@@ -235,7 +234,9 @@
     {
       "id": "u15F",
       "teamPhotos": [
-        "/images/uploads/equipe_u15f.jpeg"
+        {
+          "photo": "/images/uploads/equipe_u15f.jpeg"
+        }
       ],
       "years": "2012 à 2014",
       "teamCount": 1,
@@ -293,7 +294,9 @@
     {
       "id": "seniors",
       "teamPhotos": [
-        "/images/uploads/equipe_senior1.jpeg"
+        {
+          "photo": "/images/uploads/equipe_senior1.jpeg"
+        }
       ],
       "years": "Avant 2009",
       "teamCount": 2,
