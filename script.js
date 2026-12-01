@@ -5,26 +5,24 @@
    d'une seule liste de catégories (facile à modifier).
    ========================================================= */
 
-/* ---------- 1. Liste des catégories du club ----------
-   -> Pour ajouter/retirer/renommer une catégorie, modifiez
-      simplement ce tableau : tout le site se met à jour tout seul. */
+/* Catégories utilisées pour la navigation; leurs informations sont gérées dans le CMS Équipes. */
 const CATEGORIES = [
-  { id: "u6u7",   label: "U6 - U7",     full: "U6 - U7",    annee:"2020 à 2021" ,        coach: "Loula, Mohamed-Amin, Jason, Nina, Nell, Michael, Yassine", jour: "Mercredi 14h15-15h45", terrain: "Terrain synthétique"},
-  { id: "u8",   label: "U8",     full: "U8",  annee:"2019" ,      coach: "Loula, Mohamed-Amin, Jason, Nina, Nell, Michael, Yassine", jour: "Lundi 17h30-19h et Mercredi 14h15-15h45", terrain: "Terrain synthétique" },
-  { id: "u9",   label: "U9",     full: "U9",  annee:"2018" ,             coach: "Loula, Mohamed-Amin, Jason, Nina, Nell, Michael, Yassine", jour: "Lundi 17h30-19h, Mercredi 16h-17h30 et Jeudi 17h30-19h", terrain: "Terrain synthétique" },
-  { id: "u10", label: "U10",   full: "U10",   annee:"2017" ,     coach: "Ismaël, Ethan", jour: "Lundi 17h30-19h, Mercredi 16h-17h30 et Jeudi 17h30-19h", terrain: "Terrain d'honneur" },
-  { id: "u11", label: "U11",   full: "U11",   annee:"2016" ,     coach: "Ali", jour: "Lundi 17h30-19h, Mercredi 16h-17h30 et Jeudi 17h30-19h", terrain: "Terrain d'honneur" },
-  { id: "u12", label: "U12",   full: "U12",   annee:"2015" ,     coach: "Willy, Lahcen", jour: "Mardi 18h-19h15, Mercredi 17h30-19h et Vendredi 18h-19h15", terrain: "Terrain d'honneur" },
-  { id: "u13F",   label: "U13 F",     full: "U13 F",  annee:"2014" ,   coach: "Nina", jour: "Mercredi 17h30-19h et Jeudi 17h30-19h", terrain: "Terrain synthétique" },
-  { id: "u13",   label: "U13",     full: "U13",  annee:"2014" ,     coach: "Jason, Rayan", jour: "Mardi 18h-19h15, Mercredi 17h30-19h et Vendredi 18h-19h15", terrain: "Terrain synthétique" },
-  { id: "u14", label: "U14",   full: "U14", annee:"2013" ,    coach: "Ismaël", jour: "Lundi 19h-20h30 et Jeudi 19h-20h30", terrain: "Terrain d'honneur" },
-  { id: "u15F",   label: "U15 F",     full: "U15 F", annee:"2012 à 2014",    coach: "Tristan", jour: "Lundi 19h-20h30 et Mercredi 19h-20h30", terrain: "Terrain synthétique" },
-  { id: "u16",   label: "U16",     full: "U16",  annee:"2011 à 2012" , coach: "Tyron", jour: "Mercredi 19h-20h30 et Vendredi 19h-20h30", terrain: "Terrain synthétique" },
-  { id: "u18", label: "U18",   full: "U18",   annee:"2009 à 2010" ,    coach: "Esaie", jour: "Mardi 19h-20h30 et Vendredi 19h-20h30", terrain: "Terrain synthétique" },
-  { id: "seniorsF", label: "Séniors F", annee:"Avant 2011" ,     full: "Séniors F",             coach: "Bosco", jour: "Lundi 20h30-22h et Mercredi 20h30-22h", terrain: "Terrain d'honneur" },
-  { id: "seniors", label: "Séniors",     full: "Séniors",   annee:"avant 2009" ,     coach: "Aymard, Harouna", jour: "Mardi 20h45-22h15 et Vendredi 20h45-22h15", terrain: "Terrain d'honneur" },
-  { id: "veterans35", label:"Vétérans +35",    full: "Vétérans +35",   annee:"Avant 1992" ,     coach: "Bacary", jour: "Jeudi 20h30-22h", terrain: "Terrain synthétique" },
-  { id: "veterans55", label:"Vétérans +55",    full: "Vétérans +55",    annee:"Avant 1982" ,       coach: "Pascal", jour: "Mercredi 20h30-22h", terrain: "Terrain synthétique" },
+  {id: "u6u7", label: "U6 - U7", full: "U6 - U7"},
+  {id: "u8", label: "U8", full: "U8"},
+  {id: "u9", label: "U9", full: "U9"},
+  {id: "u10", label: "U10", full: "U10"},
+  {id: "u11", label: "U11", full: "U11"},
+  {id: "u12", label: "U12", full: "U12"},
+  {id: "u13F", label: "U13 F", full: "U13 F"},
+  {id: "u13", label: "U13", full: "U13"},
+  {id: "u14", label: "U14", full: "U14"},
+  {id: "u15F", label: "U15 F", full: "U15 F"},
+  {id: "u16", label: "U16", full: "U16"},
+  {id: "u18", label: "U18", full: "U18"},
+  {id: "seniorsF", label: "Séniors F", full: "Séniors F"},
+  {id: "seniors", label: "Séniors", full: "Séniors"},
+  {id: "veterans35", label: "Vétérans +35", full: "Vétérans +35"},
+  {id: "veterans55", label: "Vétérans +55", full: "Vétérans +55"},
 ];
 
 const CONVOCATION_CATEGORIES = [
@@ -65,8 +63,6 @@ const RESULTAT_TEAMS = {
     { id: "veterans55", label: "Vétérans +55", competition: "Coupe" },
   ],
 };
-
-const EQUIPES_PAR_CATEGORIE = {u6u7:4, u8:2, u9:2, u10:2, u11:2, u12:2, u13:2, seniors: 2 };
 
 const RESULTAT_TEAM_OPTIONS = Object.fromEntries(
   Object.values(RESULTAT_TEAMS).flat().map(team=>[team.id, team.label])
@@ -206,9 +202,10 @@ function showSubPanel(pageId, subId){
 }
  
 /* ---------- 3. Génération dynamique : Les Équipes ---------- */
-function buildEquipes(){
+function buildEquipes(teamCategories){
   const subtabs = document.getElementById('equipes-subtabs');
   const panels  = document.getElementById('equipes-panels');
+  const teamsByCategory = new Map(teamCategories.map(team => [team.id, team]));
  
   CATEGORIES.forEach(cat=>{
     const btn = document.createElement('button');
@@ -230,24 +227,97 @@ function buildEquipes(){
     const divisions = championshipTeams.map(team =>
       `<span>${team.division}</span>`
     ).join('');
+    const team = teamsByCategory.get(cat.id);
     panel.innerHTML = `
       <div class="team-card">
         <div class="team-media">
           <div class="photo team-photo">Photo de l'équipe ${cat.full} à venir</div>
-          <div class="team-manager" data-team-manager="${cat.id}" hidden></div>
         </div>
         <div class="info">
           <span class="badge">${cat.full}</span>
+          <div class="team-coaches" aria-label="Encadrement de la catégorie ${cat.full}"></div>
           <div class="team-meta">
-            <div><div class="k">Entraîneur</div><div class="v" data-team-coach>${cat.coach}</div></div>
-            <div><div class="k">Génération</div><div class="v" data-team-years>${cat.annee}</div></div>
-            <div><div class="k">Entraînements</div><div class="v" data-team-schedule>${cat.jour}</div></div>
-            <div><div class="k">Nombre d'équipes</div><div class="v">${EQUIPES_PAR_CATEGORIE[cat.id] || 1}</div></div>
             ${divisions ? `<div><div class="k">Championnat</div><div class="v team-divisions">${divisions}</div></div>` : ''}
           </div>
           ${resultCompetition ? `<a class="btn btn-primary" href="#" data-page="resultats" data-comp="${resultCompetition}" data-cat="${resultTeamId}">Voir les résultats</a>` : ''}
         </div>
       </div>`;
+    const photoArea = panel.querySelector('.team-photo');
+    if(team?.teamPhoto){
+      const photo = document.createElement('img');
+      photo.src = team.teamPhoto;
+      photo.alt = `Photo de l'équipe ${cat.full}`;
+      photo.loading = 'lazy';
+      photo.addEventListener('error', ()=>{
+        photoArea.textContent = `Photo de l'équipe ${cat.full} à venir`;
+      }, {once: true});
+      photoArea.replaceChildren(photo);
+    }
+
+    const coachesWrap = panel.querySelector('.team-coaches');
+    const coaches = team ? team.coaches.filter(coach => coach.name.trim()) : [];
+    if(coaches.length){
+      coaches.forEach(coach=>{
+        const card = document.createElement('article');
+        card.className = 'team-coach-card';
+        if(coach.photo){
+          const photo = document.createElement('img');
+          photo.className = 'team-coach-portrait';
+          photo.src = coach.photo;
+          photo.alt = `Photo de ${coach.name}`;
+          photo.loading = 'lazy';
+          photo.addEventListener('error', ()=>{
+            const placeholder = document.createElement('div');
+            placeholder.className = 'team-coach-portrait team-coach-portrait-empty';
+            placeholder.textContent = 'Photo à ajouter';
+            photo.replaceWith(placeholder);
+          }, {once: true});
+          card.appendChild(photo);
+        } else {
+          const photo = document.createElement('div');
+          photo.className = 'team-coach-portrait team-coach-portrait-empty';
+          photo.textContent = 'Photo à ajouter';
+          card.appendChild(photo);
+        }
+        const name = document.createElement('p');
+        name.className = 'team-coach-name';
+        name.textContent = coach.name;
+        card.appendChild(name);
+        if(coach.phone){
+          const phone = document.createElement('a');
+          phone.className = 'team-coach-phone';
+          phone.href = `tel:${coach.phone.replace(/[^\d+]/g, '')}`;
+          phone.textContent = coach.phone;
+          card.appendChild(phone);
+        } else {
+          const missingPhone = document.createElement('span');
+          missingPhone.className = 'team-coach-phone team-coach-phone-missing';
+          missingPhone.textContent = 'Numéro à renseigner';
+          card.appendChild(missingPhone);
+        }
+        coachesWrap.appendChild(card);
+      });
+    } else {
+      coachesWrap.textContent = 'Photos et coordonnées à renseigner.';
+      coachesWrap.classList.add('team-coaches-empty');
+    }
+
+    const teamMeta = panel.querySelector('.team-meta');
+    [
+      ['Génération', team?.years || 'À renseigner'],
+      ['Entraînements', team?.schedule || 'À renseigner'],
+      ['Nombre d’équipes', Number.isInteger(team?.teamCount) ? String(team.teamCount) : 'À renseigner'],
+    ].forEach(([label, value])=>{
+      const item = document.createElement('div');
+      const key = document.createElement('div');
+      key.className = 'k';
+      key.textContent = label;
+      const content = document.createElement('div');
+      content.className = 'v';
+      content.textContent = value;
+      item.append(key, content);
+      teamMeta.appendChild(item);
+    });
     panels.appendChild(panel);
   });
 
@@ -422,12 +492,19 @@ function buildContacts(data){
     contactName.textContent = name || 'Prochainement';
     card.append(heading, contactName);
 
-    if(phone){
-      const phoneLink = document.createElement('a');
-      phoneLink.className = 'contact-phone';
-      phoneLink.href = `tel:${phone.replace(/[^\d+]/g, '')}`;
-      phoneLink.textContent = `📞 ${phone}`;
-      card.appendChild(phoneLink);
+    const phoneNumbers = (Array.isArray(phone) ? phone : [phone])
+      .filter(value => typeof value === 'string')
+      .flatMap(value => value.split(/[,\n;]+/))
+      .map(value => value.trim())
+      .filter(Boolean);
+    if(phoneNumbers.length){
+      phoneNumbers.forEach(number=>{
+        const phoneLink = document.createElement('a');
+        phoneLink.className = 'contact-phone';
+        phoneLink.href = `tel:${number.replace(/[^\d+]/g, '')}`;
+        phoneLink.textContent = `📞 ${number}`;
+        card.appendChild(phoneLink);
+      });
     } else {
       const missing = document.createElement('span');
       missing.className = 'contact-missing';
@@ -442,49 +519,6 @@ function buildContacts(data){
   );
   CATEGORIES.forEach(cat=>{
     const contact = categoryContacts.get(cat.id) || {};
-    const manager = document.querySelector(`[data-team-manager="${cat.id}"]`);
-    if(manager){
-      manager.replaceChildren();
-      const heading = document.createElement('h3');
-      heading.textContent = 'Responsable(s) de l’équipe';
-      const details = document.createElement('div');
-      details.className = 'team-manager-details';
-      if(typeof contact.photo === 'string' && contact.photo.trim()){
-        const portrait = document.createElement('img');
-        portrait.className = 'team-manager-portrait';
-        portrait.src = contact.photo.trim();
-        portrait.alt = `Photo de ${contact.name || `responsable ${cat.full}`}`;
-        portrait.loading = 'lazy';
-        details.appendChild(portrait);
-      } else {
-        const portrait = document.createElement('div');
-        portrait.className = 'team-manager-portrait team-manager-portrait-empty';
-        portrait.textContent = 'Photo à ajouter';
-        details.appendChild(portrait);
-      }
-
-      const information = document.createElement('div');
-      information.className = 'team-manager-information';
-      const name = document.createElement('p');
-      name.className = 'team-manager-name';
-      name.textContent = contact.name || 'Nom à renseigner';
-      information.appendChild(name);
-      if(contact.phone){
-        const phone = document.createElement('a');
-        phone.className = 'team-manager-phone';
-        phone.href = `tel:${contact.phone.replace(/[^\d+]/g, '')}`;
-        phone.textContent = contact.phone;
-        information.appendChild(phone);
-      } else {
-        const missingPhone = document.createElement('p');
-        missingPhone.className = 'team-manager-phone team-manager-missing';
-        missingPhone.textContent = 'Numéro à renseigner';
-        information.appendChild(missingPhone);
-      }
-      details.appendChild(information);
-      manager.append(heading, details);
-      manager.hidden = false;
-    }
     equipesWrap.appendChild(contactCard(
       cat.full,
       contact.name,
@@ -506,8 +540,7 @@ async function loadContactData(){
     if(!data || !data.details || !Array.isArray(data.categoryContacts) || !Array.isArray(data.clubContacts) ||
       data.categoryContacts.some(contact =>
         !contact || typeof contact.id !== 'string' ||
-        typeof contact.name !== 'string' || typeof contact.phone !== 'string' ||
-        (contact.photo !== undefined && typeof contact.photo !== 'string')
+        typeof contact.name !== 'string' || typeof contact.phone !== 'string'
       ) ||
       data.clubContacts.some(contact =>
         !contact || typeof contact.role !== 'string' ||
@@ -557,52 +590,86 @@ async function loadContactData(){
   }
 }
 
-async function loadPlanning(){
-  const planningBody = document.getElementById('planning-body');
-  const status = document.getElementById('planning-load-status');
-  if(!planningBody || !status) return;
-
-  try {
-    const response = await fetch('/data/planning.json');
-    if(!response.ok) throw new Error(`Échec du chargement du planning (${response.status}).`);
-    const data = await response.json();
-    if(!data || !Array.isArray(data.categories) || data.categories.some(item =>
-      !item || typeof item.id !== 'string' || typeof item.label !== 'string' ||
-      typeof item.years !== 'string' || typeof item.schedule !== 'string' ||
-      typeof item.coach !== 'string'
-    )){
-      throw new Error('Le fichier du planning a un format invalide.');
+function validateTeamDetails(data){
+  if(!data || !Array.isArray(data.categories)){
+    throw new Error('Le fichier des équipes ne contient pas de liste de catégories valide.');
+  }
+  const allowedIds = new Set(CATEGORIES.map(category => category.id));
+  const categoryIds = new Set();
+  for(const category of data.categories){
+    if(!category || typeof category.id !== 'string' || !allowedIds.has(category.id) ||
+      categoryIds.has(category.id) ||
+      (category.teamPhoto !== undefined && category.teamPhoto !== null && typeof category.teamPhoto !== 'string') ||
+      typeof category.years !== 'string' || typeof category.schedule !== 'string' ||
+      !Number.isInteger(category.teamCount) || category.teamCount < 0 ||
+      !Array.isArray(category.coaches) ||
+      category.coaches.some(coach =>
+        !coach || typeof coach.name !== 'string' ||
+        (coach.photo !== undefined && coach.photo !== null && typeof coach.photo !== 'string') ||
+        (coach.phone !== undefined && typeof coach.phone !== 'string')
+      )){
+      throw new Error('Une catégorie contient des informations invalides dans le fichier des équipes.');
     }
+    categoryIds.add(category.id);
+  }
+  if(categoryIds.size !== CATEGORIES.length){
+    throw new Error('Le fichier des équipes doit contenir une fiche pour chaque catégorie du site.');
+  }
+  return data.categories.map(category=>({
+    ...category,
+    teamPhoto: typeof category.teamPhoto === 'string' ? category.teamPhoto : '',
+    coaches: category.coaches.map(coach=>({
+      ...coach,
+      photo: typeof coach.photo === 'string' ? coach.photo : '',
+      phone: typeof coach.phone === 'string' ? coach.phone : '',
+    })),
+  }));
+}
 
-    planningBody.replaceChildren();
-    data.categories.forEach(category=>{
-      const team = CATEGORIES.find(item => item.id === category.id);
-      if(team){
-        team.annee = category.years;
-        team.jour = category.schedule;
-        team.coach = category.coach;
-        const panel = document.getElementById(`eq-${category.id}`);
-        const coach = panel?.querySelector('[data-team-coach]');
-        const years = panel?.querySelector('[data-team-years]');
-        const schedule = panel?.querySelector('[data-team-schedule]');
-        if(coach) coach.textContent = category.coach;
-        if(years) years.textContent = category.years;
-        if(schedule) schedule.textContent = category.schedule;
-      }
-
-      const row = document.createElement('tr');
-      [category.label, category.years, category.schedule, category.coach].forEach(value=>{
-        const cell = document.createElement('td');
-        cell.textContent = value.trim();
-        row.appendChild(cell);
-      });
-      planningBody.appendChild(row);
+function buildTrainingSchedule(categories){
+  const planningBody = document.getElementById('planning-body');
+  if(!planningBody) return;
+  planningBody.replaceChildren();
+  categories.forEach(category=>{
+    const team = CATEGORIES.find(item => item.id === category.id);
+    if(!team) return;
+    const row = document.createElement('tr');
+    [team.label, category.years, category.schedule].forEach(value=>{
+      const cell = document.createElement('td');
+      cell.textContent = value.trim();
+      row.appendChild(cell);
     });
-    status.hidden = true;
+    planningBody.appendChild(row);
+  });
+}
+
+async function loadTeamDetails(){
+  const status = document.getElementById('equipes-load-status');
+  const planningStatus = document.getElementById('planning-load-status');
+  try {
+    const response = await fetch('/data/equipes.json');
+    if(!response.ok) throw new Error(`Échec du chargement des équipes (${response.status}).`);
+    const categories = validateTeamDetails(await response.json());
+    buildEquipes(categories);
+    bindNavLinks();
+    buildTrainingSchedule(categories);
+    if(status) status.hidden = true;
+    if(planningStatus) planningStatus.hidden = true;
+    if(getCurrentRoute()[0] === 'equipes') renderCurrentRoute();
   } catch(error) {
-    console.error('Unable to load club training schedule:', error);
-    status.textContent = 'Le planning des entraînements n’est pas accessible actuellement.';
-    status.setAttribute('role', 'alert');
+    console.error('Unable to load team details:', error);
+    buildEquipes([]);
+    bindNavLinks();
+    buildTrainingSchedule([]);
+    if(status){
+      status.textContent = 'Les informations des équipes ne sont pas accessibles actuellement.';
+      status.setAttribute('role', 'alert');
+    }
+    if(planningStatus){
+      planningStatus.textContent = 'Le planning des entraînements n’est pas accessible actuellement.';
+      planningStatus.setAttribute('role', 'alert');
+    }
+    if(getCurrentRoute()[0] === 'equipes') renderCurrentRoute();
   }
 }
 
@@ -1031,29 +1098,6 @@ function goToResultat(compId, catId){
   navigateToRoute(`resultats/${compId}/${catId}`);
 }
 
-/* ---------- 5ter. Agenda : occupation des terrains (regroupée par terrain) ---------- */
-function buildAgenda(){
-  const wrap = document.getElementById('agenda-terrains');
-  if(!wrap) return;
- 
-  // Regroupe les catégories par terrain (déduit automatiquement de CATEGORIES)
-  const parTerrain = {};
-  CATEGORIES.forEach(cat=>{
-    if(!parTerrain[cat.terrain]) parTerrain[cat.terrain] = [];
-    parTerrain[cat.terrain].push(cat);
-  });
- 
-  Object.keys(parTerrain).forEach(terrain=>{
-    const card = document.createElement('div');
-    card.className = 'agenda-card';
-    const items = parTerrain[terrain].map(cat=>
-      `<li><span class="cat">${cat.full}</span><span class="slot">${cat.jour}</span></li>`
-    ).join('');
-    card.innerHTML = `<div class="head">${terrain}</div><ul>${items}</ul>`;
-    wrap.appendChild(card);
-  });
-}
-
 /* ---------- 5quater. Adhésion : sous-sous-onglets + envoi du formulaire de préinscription ---------- */
 function showAdhesionPanel(adhId){
   const nav = document.getElementById('adhesion-subtabs');
@@ -1279,8 +1323,8 @@ function bindContactForm(){
   });
 }
  
-/* ---------- 5bis. Menus déroulants "Les Équipes" / "Résultats" + tableau planning ---------- */
-function buildDropdownsAndPlanning(){
+/* ---------- 5bis. Menus déroulants "Les Équipes" / "Résultats" ---------- */
+function buildDropdowns(){
   const eqDrop = document.getElementById('equipes-dropdown');
   const resDrop = document.getElementById('resultats-dropdown');
  
@@ -1305,6 +1349,8 @@ function buildDropdownsAndPlanning(){
 /* ---------- 5. Écouteurs génériques (data-page / data-sub / data-comp+data-cat) ---------- */
 function bindNavLinks(){
   document.querySelectorAll('a[data-page], button[data-page]').forEach(el=>{
+    if(el.dataset.navigationBound) return;
+    el.dataset.navigationBound = 'true';
     el.addEventListener('click', (e)=>{
       const parentMenuItem = el.closest('.main-nav > ul > li');
       if(
@@ -1698,19 +1744,17 @@ function bindInstagramFeed(){
  
 /* ---------- Initialisation ---------- */
 document.addEventListener('DOMContentLoaded', ()=>{
-  buildEquipes();
+  loadTeamDetails();
   loadContactData();
-  loadPlanning();
   loadOrganigramme();
   loadDocuments();
   loadBuvetteProducts();
   loadResultats();
   loadAdhesionStatus();
-  buildAgenda();
   bindAdhesionTabs();
   bindPreinscriptionForm();
   bindContactForm();
-  buildDropdownsAndPlanning();
+  buildDropdowns();
   bindNavLinks();
   bindDropdowns();
   bindBurger();

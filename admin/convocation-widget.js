@@ -404,67 +404,6 @@
     },
   });
 
-  const PlanningByCategoryControl = createClass({
-    getInitialState(){
-      return {categoryId: CLUB_CATEGORIES[0].id};
-    },
-
-    getCategories(){
-      const categories = toPlain(this.props.value);
-      return Array.isArray(categories) ? categories : [];
-    },
-
-    getCategory(){
-      return this.getCategories().find(item => item.id === this.state.categoryId) ||
-        {id: this.state.categoryId, label: '', years: '', schedule: '', coach: ''};
-    },
-
-    updateCategory(changes){
-      const categories = this.getCategories();
-      const categoryIndex = categories.findIndex(item => item.id === this.state.categoryId);
-      const category = {...this.getCategory(), ...changes};
-      if(categoryIndex === -1){
-        const selected = CLUB_CATEGORIES.find(item => item.id === this.state.categoryId);
-        category.label = selected.label;
-        this.props.onChange([...categories, category]);
-        return;
-      }
-      this.props.onChange(categories.map((item, index) =>
-        index === categoryIndex ? category : item
-      ));
-    },
-
-    render(){
-      const category = this.getCategory();
-      const field = (key, label) => renderTextField(
-        label,
-        category[key],
-        value => this.updateCategory({[key]: value}),
-        key
-      );
-
-      return h('div', {className: 'results-cms-editor club-cms-editor'}, [
-        h('label', {key: 'selector', className: 'results-cms-selector'}, [
-          h('span', {key: 'label'}, '1. Choisissez une catégorie'),
-          h('select', {
-            key: 'select',
-            value: this.state.categoryId,
-            onChange: event => this.setState({categoryId: event.target.value}),
-          }, CLUB_CATEGORIES.map(item =>
-            h('option', {key: item.id, value: item.id}, item.label)
-          )),
-        ]),
-        h('p', {key: 'help', className: 'results-cms-help'}, '2. Modifiez les informations qui seront affichées dans le planning public.'),
-        h('fieldset', {key: 'planning', className: 'results-cms-match'}, [
-          h('legend', {key: 'legend'}, category.label || CLUB_CATEGORIES.find(item => item.id === category.id).label),
-          field('years', 'Année(s) de naissance'),
-          field('schedule', 'Jours et horaires d’entraînement'),
-          field('coach', 'Entraîneur(s)'),
-        ]),
-      ]);
-    },
-  });
-
   const CategoryContactsControl = createClass({
     getInitialState(){
       return {categoryId: CLUB_CATEGORIES[0].id};
@@ -477,7 +416,7 @@
 
     getContact(){
       return this.getContacts().find(item => item.id === this.state.categoryId) ||
-        {id: this.state.categoryId, name: '', phone: '', photo: ''};
+        {id: this.state.categoryId, name: '', phone: ''};
     },
 
     updateContact(changes){
@@ -508,12 +447,11 @@
             h('option', {key: item.id, value: item.id}, item.label)
           )),
         ]),
-        h('p', {key: 'help', className: 'results-cms-help'}, '2. Saisissez les coordonnées du ou des responsables. Pour le portrait, indiquez le chemin du fichier téléversé dans la médiathèque (par exemple /images/uploads/photo.jpg).'),
+        h('p', {key: 'help', className: 'results-cms-help'}, '2. Saisissez le nom et un ou plusieurs numéros, séparés par des virgules. Les photos des coachs se gèrent dans le CMS Équipes.'),
         h('fieldset', {key: 'contact', className: 'results-cms-match'}, [
           h('legend', {key: 'legend'}, category.label),
           renderTextField('Nom du ou des responsables', contact.name, value => this.updateContact({name: value}), 'name'),
-          renderTextField('Téléphone (facultatif)', contact.phone, value => this.updateContact({phone: value}), 'phone', 'tel'),
-          renderTextField('Photo d’identité (chemin du fichier)', contact.photo || '', value => this.updateContact({photo: value}), 'photo'),
+          renderTextField('Numéro(s) de téléphone (séparés par des virgules)', contact.phone, value => this.updateContact({phone: value}), 'phone'),
         ]),
       ]);
     },
@@ -749,7 +687,6 @@
   window.CMS.registerWidget('convocationCategories', ConvocationCategoriesControl);
   window.CMS.registerWidget('resultsByCategory', ResultsByCategoryControl);
   window.CMS.registerWidget('resultsLinksByCategory', ResultsLinksByCategoryControl);
-  window.CMS.registerWidget('planningByCategory', PlanningByCategoryControl);
   window.CMS.registerWidget('categoryContacts', CategoryContactsControl);
   window.CMS.registerWidget('clubContactDetails', ClubContactDetailsControl);
   window.CMS.registerWidget('clubContacts', ClubContactsControl);

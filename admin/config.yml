@@ -89,19 +89,62 @@ collections:
               - { label: "Rôle", name: "role", widget: "string" }
               - { label: "Nom", name: "name", widget: "string" }
               - { label: "Photo du membre", name: "photo", widget: "image", required: false }
-  - name: "planning"
-    label: "Planning des entraînements"
-    description: "Choisissez une catégorie pour modifier son année, ses horaires et son entraîneur."
+  - name: "equipes"
+    label: "Équipes"
+    description: "Modifiez les photos, l'encadrement et les informations de chaque catégorie d'équipe."
     files:
-      - name: "planning"
-        label: "Entraînements par catégorie"
-        file: "data/planning.json"
+      - name: "equipes"
+        label: "Fiches des équipes"
+        file: "data/equipes.json"
         format: "json"
         fields:
-          - label: "Planning par catégorie"
+          - label: "Catégories"
             name: "categories"
-            widget: "planningByCategory"
-            hint: "Choisissez une catégorie, puis modifiez les champs clairement identifiés."
+            widget: "list"
+            add_to_top: true
+            collapsed: true
+            minimize_collapsed: true
+            label_singular: "catégorie"
+            summary: "{{fields.id}}"
+            fields:
+              - label: "Sous-onglet"
+                name: "id"
+                widget: "select"
+                options:
+                  - { label: "U6 - U7", value: "u6u7" }
+                  - { label: "U8", value: "u8" }
+                  - { label: "U9", value: "u9" }
+                  - { label: "U10", value: "u10" }
+                  - { label: "U11", value: "u11" }
+                  - { label: "U12", value: "u12" }
+                  - { label: "U13 F", value: "u13F" }
+                  - { label: "U13", value: "u13" }
+                  - { label: "U14", value: "u14" }
+                  - { label: "U15 F", value: "u15F" }
+                  - { label: "U16", value: "u16" }
+                  - { label: "U18", value: "u18" }
+                  - { label: "Séniors F", value: "seniorsF" }
+                  - { label: "Séniors", value: "seniors" }
+                  - { label: "Vétérans +35", value: "veterans35" }
+                  - { label: "Vétérans +55", value: "veterans55" }
+              - label: "Photo de l'équipe (format 16:9)"
+                name: "teamPhoto"
+                widget: "image"
+                required: false
+              - { label: "Génération / années de naissance", name: "years", widget: "string" }
+              - { label: "Nombre d'équipes", name: "teamCount", widget: "number", value_type: "int", min: 0 }
+              - { label: "Jours et horaires d'entraînement", name: "schedule", widget: "text" }
+              - label: "Coachs"
+                name: "coaches"
+                widget: "list"
+                add_to_top: true
+                collapsed: true
+                label_singular: "coach"
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Nom et prénom", name: "name", widget: "string" }
+                  - { label: "Photo d'identité", name: "photo", widget: "image", required: false }
+                  - { label: "Numéro de téléphone", name: "phone", widget: "string", required: false }
   - name: "contacts"
     label: "Contact et responsables"
     description: "Modifiez les coordonnées affichées sur la page Contact et les responsables de chaque catégorie."
@@ -118,7 +161,7 @@ collections:
           - label: "Responsables par catégorie"
             name: "categoryContacts"
             widget: "categoryContacts"
-            hint: "Choisissez une catégorie et renseignez le nom, le numéro et le chemin du portrait du responsable. La photo d’équipe s’affiche au format 16:9."
+            hint: "Choisissez une catégorie, renseignez le nom et un ou plusieurs numéros de téléphone séparés par des virgules."
           - label: "Direction et responsables du club"
             name: "clubContacts"
             widget: "clubContacts"
