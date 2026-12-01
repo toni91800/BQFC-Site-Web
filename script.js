@@ -202,6 +202,30 @@ function showSubPanel(pageId, subId){
 }
  
 /* ---------- 3. Génération dynamique : Les Équipes ---------- */
+function openPhotoLightbox(src, alt){
+  const dialog = document.createElement('dialog');
+  dialog.className = 'photo-lightbox';
+  dialog.setAttribute('aria-label', `Photo agrandie : ${alt}`);
+
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.className = 'photo-lightbox-close';
+  closeButton.setAttribute('aria-label', 'Fermer la photo agrandie');
+  closeButton.textContent = '×';
+
+  const image = document.createElement('img');
+  image.src = src;
+  image.alt = alt;
+  dialog.append(closeButton, image);
+  dialog.addEventListener('click', event=>{
+    if(event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', ()=>dialog.remove(), {once: true});
+  closeButton.addEventListener('click', ()=>dialog.close());
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
+
 function buildEquipes(teamCategories){
   const subtabs = document.getElementById('equipes-subtabs');
   const panels  = document.getElementById('equipes-panels');
@@ -244,6 +268,10 @@ function buildEquipes(teamCategories){
       </div>`;
     const photoArea = panel.querySelector('.team-photo');
     if(team?.teamPhoto){
+      const zoomButton = document.createElement('button');
+      zoomButton.type = 'button';
+      zoomButton.className = 'team-photo-zoom';
+      zoomButton.setAttribute('aria-label', `Agrandir la photo de l'équipe ${cat.full}`);
       const photo = document.createElement('img');
       photo.src = team.teamPhoto;
       photo.alt = `Photo de l'équipe ${cat.full}`;
@@ -251,7 +279,11 @@ function buildEquipes(teamCategories){
       photo.addEventListener('error', ()=>{
         photoArea.textContent = `Photo de l'équipe ${cat.full} à venir`;
       }, {once: true});
-      photoArea.replaceChildren(photo);
+      zoomButton.appendChild(photo);
+      zoomButton.addEventListener('click', ()=>{
+        openPhotoLightbox(photo.currentSrc || photo.src, photo.alt);
+      });
+      photoArea.replaceChildren(zoomButton);
     }
 
     const coachesWrap = panel.querySelector('.team-coaches');
@@ -261,6 +293,10 @@ function buildEquipes(teamCategories){
         const card = document.createElement('article');
         card.className = 'team-coach-card';
         if(coach.photo){
+          const zoomButton = document.createElement('button');
+          zoomButton.type = 'button';
+          zoomButton.className = 'team-coach-photo-zoom';
+          zoomButton.setAttribute('aria-label', `Agrandir la photo de ${coach.name}`);
           const photo = document.createElement('img');
           photo.className = 'team-coach-portrait';
           photo.src = coach.photo;
@@ -270,9 +306,13 @@ function buildEquipes(teamCategories){
             const placeholder = document.createElement('div');
             placeholder.className = 'team-coach-portrait team-coach-portrait-empty';
             placeholder.textContent = 'Photo à ajouter';
-            photo.replaceWith(placeholder);
+            zoomButton.replaceWith(placeholder);
           }, {once: true});
-          card.appendChild(photo);
+          zoomButton.appendChild(photo);
+          zoomButton.addEventListener('click', ()=>{
+            openPhotoLightbox(photo.currentSrc || photo.src, photo.alt);
+          });
+          card.appendChild(zoomButton);
         } else {
           const photo = document.createElement('div');
           photo.className = 'team-coach-portrait team-coach-portrait-empty';
