@@ -2,7 +2,7 @@
   "categories": [
     {
       "id": "u6u7",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "2020 à 2021",
       "teamCount": 4,
       "schedule": "Mercredi 14h15-15h45",
@@ -46,7 +46,7 @@
     },
     {
       "id": "u8",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "2019",
       "teamCount": 2,
       "schedule": "Lundi 17h30-19h et Mercredi 14h15-15h45",
@@ -90,7 +90,7 @@
     },
     {
       "id": "u9",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "2018",
       "teamCount": 2,
       "schedule": "Lundi 17h30-19h, Mercredi 16h-17h30 et Jeudi 17h30-19h",
@@ -134,7 +134,7 @@
     },
     {
       "id": "u10",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "2017",
       "teamCount": 2,
       "schedule": "Lundi 17h30-19h, Mercredi 16h-17h30 et Jeudi 17h30-19h",
@@ -153,7 +153,7 @@
     },
     {
       "id": "u11",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "2016",
       "teamCount": 2,
       "schedule": "Lundi 17h30-19h, Mercredi 16h-17h30 et Jeudi 17h30-19h",
@@ -167,7 +167,7 @@
     },
     {
       "id": "u12",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "2015",
       "teamCount": 2,
       "schedule": "Mardi 18h-19h15, Mercredi 17h30-19h et Vendredi 18h-19h15",
@@ -186,7 +186,7 @@
     },
     {
       "id": "u13F",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "2014",
       "teamCount": 1,
       "schedule": "Mercredi 17h30-19h et Jeudi 17h30-19h",
@@ -200,7 +200,7 @@
     },
     {
       "id": "u13",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "2014",
       "teamCount": 2,
       "schedule": "Mardi 18h-19h15, Mercredi 17h30-19h et Vendredi 18h-19h15",
@@ -219,7 +219,7 @@
     },
     {
       "id": "u14",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "2013",
       "teamCount": 1,
       "schedule": "Lundi 19h-20h30 et Jeudi 19h-20h30",
@@ -233,7 +233,7 @@
     },
     {
       "id": "u15F",
-      "teamPhoto": "/images/uploads/equipe_u15f.jpeg",
+      "teamPhotos": ["/images/uploads/equipe_u15f.jpeg"],
       "years": "2012 à 2014",
       "teamCount": 1,
       "schedule": "Lundi 19h-20h30 et Mercredi 19h-20h30",
@@ -247,7 +247,7 @@
     },
     {
       "id": "u16",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "2011 à 2012",
       "teamCount": 1,
       "schedule": "Mercredi 19h-20h30 et Vendredi 19h-20h30",
@@ -261,7 +261,7 @@
     },
     {
       "id": "u18",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "2009 à 2010",
       "teamCount": 1,
       "schedule": "Mardi 19h-20h30 et Vendredi 19h-20h30",
@@ -275,7 +275,7 @@
     },
     {
       "id": "seniorsF",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "Avant 2011",
       "teamCount": 1,
       "schedule": "Lundi 20h30-22h et Mercredi 20h30-22h",
@@ -289,7 +289,7 @@
     },
     {
       "id": "seniors",
-      "teamPhoto": "/images/uploads/equipe_senior1.jpeg",
+      "teamPhotos": ["/images/uploads/equipe_senior1.jpeg"],
       "years": "Avant 2009",
       "teamCount": 2,
       "schedule": "Mardi 20h45-22h15 et Vendredi 20h45-22h15",
@@ -308,7 +308,7 @@
     },
     {
       "id": "veterans35",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "Avant 1992",
       "teamCount": 1,
       "schedule": "Jeudi 20h30-22h",
@@ -322,7 +322,7 @@
     },
     {
       "id": "veterans55",
-      "teamPhoto": "",
+      "teamPhotos": [],
       "years": "Avant 1982",
       "teamCount": 1,
       "schedule": "Mercredi 20h30-22h",
