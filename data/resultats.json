@@ -411,6 +411,226 @@
       "home": true,
       "goalsFor": 5,
       "goalsAgainst": 4
+    },
+    {
+      "competition": "championnat",
+      "team": "u14",
+      "round": "J4",
+      "date": "2026-11-14",
+      "opponent": "ST Michel FC 91",
+      "home": true,
+      "goalsFor": 2,
+      "goalsAgainst": 5
+    },
+    {
+      "competition": "championnat",
+      "team": "u14",
+      "round": "J5",
+      "date": "2026-11-21",
+      "opponent": "GIF SFOC",
+      "home": true,
+      "goalsFor": 0,
+      "goalsAgainst": 7
+    },
+    {
+      "competition": "championnat",
+      "team": "u15F",
+      "round": "J4",
+      "date": "2026-11-28",
+      "opponent": "EPL FC3V",
+      "home": true,
+      "goalsFor": 3,
+      "goalsAgainst": 2
+    },
+    {
+      "competition": "championnat",
+      "team": "u16",
+      "round": "J4",
+      "date": "2026-11-15",
+      "opponent": "Ballainvilliers AS",
+      "home": true,
+      "goalsFor": 1,
+      "goalsAgainst": 6
+    },
+    {
+      "competition": "championnat",
+      "team": "u16",
+      "round": "J5",
+      "date": "2026-11-22",
+      "opponent": "Viry Chatillon ES",
+      "home": true,
+      "goalsFor": 7,
+      "goalsAgainst": 1
+    },
+    {
+      "competition": "championnat",
+      "team": "u16",
+      "round": "J6",
+      "date": "2026-11-29",
+      "opponent": "Marolles US",
+      "home": true,
+      "goalsFor": 7,
+      "goalsAgainst": 0
+    },
+    {
+      "competition": "championnat",
+      "team": "u18",
+      "round": "J5",
+      "date": "2026-11-15",
+      "opponent": "Bondoufle AMC",
+      "home": false,
+      "goalsFor": 0,
+      "goalsAgainst": 9
+    },
+    {
+      "competition": "championnat",
+      "team": "u18",
+      "round": "J6",
+      "date": "2026-11-22",
+      "opponent": "Grigny Football",
+      "home": true,
+      "goalsFor": 0,
+      "goalsAgainst": 19
+    },
+    {
+      "competition": "championnat",
+      "team": "seniorsF",
+      "round": "J3",
+      "date": "2026-11-14",
+      "opponent": "Igny AFC",
+      "home": false,
+      "goalsFor": 1,
+      "goalsAgainst": 8
+    },
+    {
+      "competition": "championnat",
+      "team": "seniorsF",
+      "round": "J4",
+      "date": "2026-11-21",
+      "opponent": "Savigny FC 91",
+      "home": true,
+      "goalsFor": 0,
+      "goalsAgainst": 6
+    },
+    {
+      "competition": "championnat",
+      "team": "seniorsF",
+      "round": "J5",
+      "date": "2026-11-28",
+      "opponent": "Val Yerres Crosne",
+      "home": true,
+      "goalsFor": 0,
+      "goalsAgainst": 5
+    },
+    {
+      "competition": "championnat",
+      "team": "seniors1",
+      "round": "J7",
+      "date": "2026-11-22",
+      "opponent": "Athis Mons USO",
+      "home": true,
+      "goalsFor": 2,
+      "goalsAgainst": 5
+    },
+    {
+      "competition": "championnat",
+      "team": "seniors1",
+      "round": "J8",
+      "date": "2026-11-29",
+      "opponent": "Viry Chatillon ES",
+      "home": false,
+      "goalsFor": 2,
+      "goalsAgainst": 2
+    },
+    {
+      "competition": "championnat",
+      "team": "seniors2",
+      "round": "J4",
+      "date": "2026-11-22",
+      "opponent": "Réal de Corbeil",
+      "home": false,
+      "goalsFor": 4,
+      "goalsAgainst": 3
+    },
+    {
+      "competition": "championnat",
+      "team": "seniors2",
+      "round": "J5",
+      "date": "2026-11-29",
+      "opponent": "Marolles US",
+      "home": true,
+      "goalsFor": 3,
+      "goalsAgainst": 0
+    },
+    {
+      "competition": "championnat",
+      "team": "veterans35",
+      "round": "J4",
+      "date": "2026-11-15",
+      "opponent": "Grigny Football 91",
+      "home": false,
+      "goalsFor": 4,
+      "goalsAgainst": 3
+    },
+    {
+      "competition": "championnat",
+      "team": "veterans35",
+      "round": "J5",
+      "date": "2026-11-22",
+      "opponent": "Ballancourt FC",
+      "home": true,
+      "goalsFor": 4,
+      "goalsAgainst": 3
+    },
+    {
+      "competition": "championnat",
+      "team": "veterans35",
+      "round": "J6",
+      "date": "2026-11-29",
+      "opponent": "Villiers sur Orge FC",
+      "home": false,
+      "goalsFor": 4,
+      "goalsAgainst": 2
+    },
+    {
+      "competition": "championnat",
+      "team": "veterans55",
+      "round": "J5",
+      "date": "2026-11-08",
+      "opponent": "Villejust Avenir",
+      "home": true,
+      "goalsFor": 5,
+      "goalsAgainst": 4
+    },
+    {
+      "competition": "championnat",
+      "team": "veterans55",
+      "round": "J6",
+      "date": "2026-11-15",
+      "opponent": "Morangis Chilly FC",
+      "home": true,
+      "goalsFor": 1,
+      "goalsAgainst": 5
+    },
+    {
+      "competition": "championnat",
+      "team": "veterans55",
+      "round": "J7",
+      "date": "2026-11-22",
+      "opponent": "Verrieres le Buisson",
+      "home": false,
+      "goalsFor": 1,
+      "goalsAgainst": 3
+    },
+    {
+      "competition": "championnat",
+      "team": "veterans55",
+      "round": "J8",
+      "date": "2026-11-29",
+      "opponent": "Villabe ETS",
+      "home": true,
+      "goalsFor": 4,
+      "goalsAgainst": 3
     }
   ]
 }
